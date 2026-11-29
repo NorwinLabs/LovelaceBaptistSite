@@ -16,10 +16,11 @@ PHONE = "(423) 348-8767"
 TEL = "tel:+14233488767"
 FB = "https://www.facebook.com/LovelaceBaptistChurch/"
 DIRECTIONS = "https://www.google.com/maps/dir/?api=1&amp;destination=930+Ryan+Road,+Fall+Branch,+TN+37656"
+GIVE_URL = "https://give.tithe.ly/?formId=33d4d7ea-a119-4d89-b18e-54439591bc53"
 MAP_EMBED = "https://www.google.com/maps?q=930+Ryan+Road,+Fall+Branch,+TN+37656&amp;output=embed"
 
 NAV = [("index.html", "Home"), ("about.html", "About"), ("visit.html", "Plan a Visit"),
-       ("ministries.html", "Ministries"), ("events.html", "Events"), ("contact.html", "Contact")]
+       ("ministries.html", "Ministries"), ("events.html", "Events"), ("give.html", "Give"), ("contact.html", "Contact")]
 
 # ---------------------------------------------------------------- icons (stroke)
 ICONS = {
@@ -41,6 +42,10 @@ ICONS = {
     "cross": '<path d="M12 2v20M6 8h12"/>',
     "home": '<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>',
     "check": '<polyline points="20 6 9 17 4 12"/>',
+    "gift": '<polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/>',
+    "mail": '<path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>',
+    "mobile": '<rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/>',
+    "lock": '<rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
 }
 
 
@@ -134,7 +139,7 @@ def header(current):
 <header class="site-header">
  <div class="topbar"><div class="container">
   <div class="topbar-group"><span>{I("clock")} Sundays 10 &amp; 11 AM &middot; Wednesdays 6:30 PM</span><a href="{DIRECTIONS}">{I("pin")} {STREET}, {CITY}</a></div>
-  <div class="topbar-group"><a href="{TEL}">{I("phone")} {PHONE}</a><a href="{FB}">{I("facebook")} Facebook</a></div>
+  <div class="topbar-group"><a href="give.html">{I("gift")} Give</a><a href="{TEL}">{I("phone")} {PHONE}</a><a href="{FB}">{I("facebook")} Facebook</a></div>
  </div></div>
  <div class="navbar"><div class="container">
   <a class="brand" href="index.html" aria-label="{NAME} home">{BRAND_MARK}<span><span class="brand-name">Lovelace</span><span class="brand-sub">Baptist Church &middot; Fall Branch, TN</span></span></a>
@@ -436,6 +441,40 @@ contact = f'''
 </div></section>'''
 write("contact.html", "Contact", "Contact Lovelace Baptist Church at 930 Ryan Road, Fall Branch, TN 37656, or call (423) 348-8767.",
       contact, hero=page_hero("Contact Us", "We&rsquo;d love to hear from you. Reach out with questions, prayer requests, or to plan a visit.", "Contact"))
+
+# ---------------------------------------------------------------- Give
+give = f'''
+<section class="section"><div class="container split">
+ <div class="reveal">
+  <span class="eyebrow">Give Online</span>
+  <h2>Giving made simple</h2>
+  <p class="lead">Your tithes and offerings support the worship, teaching, and ministries of Lovelace Baptist Church, and help share the gospel in Fall Branch and around the world.</p>
+  <p>Give securely online through Tithe.ly from any phone, tablet, or computer. Tap the button below, or scan the QR code with your phone&rsquo;s camera.</p>
+  <div class="btn-row" style="margin-top:30px"><a class="btn btn-primary" href="{GIVE_URL}" target="_blank" rel="noopener">{I("gift")} Give Online</a></div>
+  <p class="secure-note">{I("lock")} Secure giving powered by Tithe.ly</p>
+ </div>
+ <div class="qr-card reveal d1">
+  <span class="eyebrow">Scan to Give</span>
+  <a href="{GIVE_URL}" target="_blank" rel="noopener" aria-label="Open the online giving page"><img src="images/give-qr.png" width="600" height="599" alt="QR code linking to Lovelace Baptist Church online giving"></a>
+  <p>Point your phone&rsquo;s camera at the code to open our giving page.</p>
+ </div>
+</div></section>
+
+<section class="section bg-cream"><div class="container">
+ <div class="section-head center reveal"><span class="eyebrow">Ways to Give</span><h2>Choose what works for you</h2></div>
+ <div class="cards">
+  <div class="card reveal">{ic("mobile")}<h3>Online</h3><p>Give a one-time gift or set up recurring giving anytime through our secure Tithe.ly page.</p><a class="text-link" href="{GIVE_URL}" target="_blank" rel="noopener">Give now {I("arrow")}</a></div>
+  <div class="card reveal d1">{ic("cross")}<h3>In Person</h3><p>Bring your tithes and offerings with you to Sunday worship.</p><a class="text-link" href="visit.html">Service times {I("arrow")}</a></div>
+  <div class="card reveal d2">{ic("mail")}<h3>By Mail</h3><p>Mail a check payable to Lovelace Baptist Church at {STREET}, {CITY}.</p><a class="text-link" href="{TEL}">Questions? Call us {I("arrow")}</a></div>
+ </div>
+</div></section>
+
+<section class="verse"><div class="container reveal">
+ <blockquote>Every man according as he purposeth in his heart, so let him give; not grudgingly, or of necessity: for God loveth a cheerful giver.</blockquote>
+ <cite>2 Corinthians 9:7</cite>
+</div></section>'''
+write("give.html", "Give", "Give online to Lovelace Baptist Church in Fall Branch, Tennessee. Scan the QR code or give securely through Tithe.ly.",
+      give, hero=page_hero("Give", "Thank you for your generosity. Every gift helps us worship, serve, and share the hope of Jesus.", "Give"))
 
 # ---------------------------------------------------------------- 404
 write("404.html", "Page Not Found", "Page not found.", "", current="",
