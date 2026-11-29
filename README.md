@@ -1,7 +1,22 @@
 # Lovelace Baptist Church website
 
-Static HTML/CSS site, deployed to GitHub Pages by `.github/workflows/pages.yml` on push to `main`.
+Static site for Lovelace Baptist Church (Fall Branch, TN), hosted on GitHub Pages.
 
-- Yellow `[placeholders]` mark content to replace with details from the church's Facebook page.
-- Enable hosting: repo **Settings → Pages → Source: GitHub Actions**.
-- Preview locally: `python3 -m http.server` and open http://localhost:8000.
+## Editing content
+All page content lives in **`build.py`** (church facts are at the top). After editing, regenerate the pages:
+
+```
+python3 build.py
+```
+
+Then commit the updated `.html` files. Styles are in `css/style.css`; menu and scroll effects in `js/main.js`.
+
+## Preview locally
+```
+python3 -m http.server
+```
+Open http://localhost:8000.
+
+## Deploying
+Pushing to `main` runs `.github/workflows/pages.yml`, which publishes to
+https://norwinlabs.github.io/LovelaceBaptistSite/ (requires **Settings → Pages → Source: GitHub Actions**).
