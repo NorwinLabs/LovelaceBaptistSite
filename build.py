@@ -52,11 +52,13 @@ def ic(name):
     return f'<span class="ic">{I(name)}</span>'
 
 
+# Vector version of the church's heart / cross / needle-and-thread logo mark.
 BRAND_MARK = ('<svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">'
-              '<circle cx="24" cy="24" r="22.5" fill="none" stroke="#d4a95a" stroke-width="1.4"/>'
-              '<path d="M24 8.5v8M20.4 11.8h7.2" stroke="#d4a95a" stroke-width="1.8" stroke-linecap="round"/>'
-              '<path d="M13.5 36.5V26.5L24 18l10.5 8.5v10z" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/>'
-              '<path d="M21.4 36.5v-5.6a2.6 2.6 0 0 1 5.2 0v5.6" fill="none" stroke="#fff" stroke-width="1.6"/></svg>')
+              '<path d="M26 44 10.4 29.2C5.2 24.2 5.6 15.6 11.6 12.3 16.6 9.6 22.3 11.4 26 15.8 29.7 11.4 35.4 9.6 40.4 12.3 46.4 15.6 46.8 24.2 41.6 29.2Z" fill="#e10600"/>'
+              '<path d="M12.6 25.9C7 25.6 3 27.6 3.4 31s6 4.2 6.4 7.8c.3 2.6-2.6 4-5.6 4.8" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>'
+              '<path d="M10 25.2c0-1.2 2.6-1.6 5-.8l31.5 1.4L15 27.2c-2.4.8-5 .2-5-.8z" fill="#111"/>'
+              '<ellipse cx="12.4" cy="25.8" rx="1.7" ry=".55" fill="#e10600"/>'
+              '<rect x="24.4" y="15" width="3.2" height="26.5" rx="1.6" fill="#111"/></svg>')
 
 # ---------------------------------------------------------------- hero illustration
 # Layered East Tennessee ridgelines at dusk with a small country church on the hill.
@@ -111,7 +113,10 @@ def head(title, desc):
 <meta property="og:title" content="{full}">
 <meta property="og:description" content="{desc}">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://norwinlabs.github.io/LovelaceBaptistSite/images/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
@@ -132,7 +137,7 @@ def header(current):
   <div class="topbar-group"><a href="{TEL}">{I("phone")} {PHONE}</a><a href="{FB}">{I("facebook")} Facebook</a></div>
  </div></div>
  <div class="navbar"><div class="container">
-  <a class="brand" href="index.html" aria-label="{NAME} home">{BRAND_MARK}<span><span class="brand-name">Lovelace Baptist</span><span class="brand-sub">Fall Branch, Tennessee</span></span></a>
+  <a class="brand" href="index.html" aria-label="{NAME} home">{BRAND_MARK}<span><span class="brand-name">Lovelace</span><span class="brand-sub">Baptist Church &middot; Fall Branch, TN</span></span></a>
   <button class="menu-toggle" aria-expanded="false" aria-controls="nav" aria-label="Open menu"><span></span></button>
   <ul class="nav" id="nav">{links}<li><a class="btn btn-gold" href="visit.html">Visit Us</a></li></ul>
  </div></div>
@@ -144,7 +149,7 @@ def footer():
  <div class="container">
   <div class="footer-grid">
    <div class="footer-brand">
-    <a class="brand" href="index.html">{BRAND_MARK}<span><span class="brand-name">Lovelace Baptist</span><span class="brand-sub">Fall Branch, Tennessee</span></span></a>
+    <a class="brand" href="index.html">{BRAND_MARK}<span><span class="brand-name">Lovelace</span><span class="brand-sub">Baptist Church &middot; Fall Branch, TN</span></span></a>
     <p>A Southern Baptist church family gathering on Ryan Road to worship Jesus, open God&rsquo;s Word, and care for one another.</p>
     <div class="social"><a href="{FB}" aria-label="Facebook">{I("facebook")}</a><a href="{TEL}" aria-label="Call the church">{I("phone")}</a><a href="{DIRECTIONS}" aria-label="Directions">{I("nav")}</a></div>
    </div>
@@ -203,6 +208,7 @@ home_hero = f'''<section class="hero">{LANDSCAPE}
 home = f'''
 <section class="section"><div class="container split">
  <div class="reveal">
+  <img class="welcome-logo" src="images/logo.png" width="900" height="816" alt="Lovelace Baptist Church logo: a red heart with a cross formed by a threaded needle">
   <span class="eyebrow">Welcome</span>
   <h2>There&rsquo;s a place for you at Lovelace</h2>
   <p class="lead">Whether you grew up in church or you&rsquo;re just beginning to ask questions about faith, we&rsquo;d be glad to have you with us.</p>
