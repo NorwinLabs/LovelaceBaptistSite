@@ -139,7 +139,7 @@ def header(current):
  <div class="navbar"><div class="container">
   <a class="brand" href="index.html" aria-label="{NAME} home">{BRAND_MARK}<span><span class="brand-name">Lovelace</span><span class="brand-sub">Baptist Church &middot; Fall Branch, TN</span></span></a>
   <button class="menu-toggle" aria-expanded="false" aria-controls="nav" aria-label="Open menu"><span></span></button>
-  <ul class="nav" id="nav">{links}<li><a class="btn btn-gold" href="visit.html">Visit Us</a></li></ul>
+  <ul class="nav" id="nav">{links}<li><a class="btn btn-primary" href="visit.html">Visit Us</a></li></ul>
  </div></div>
 </header>'''
 
@@ -178,7 +178,7 @@ def cta():
     return f'''<section class="section-sm"><div class="container">
  <div class="cta reveal">
   <div><h2>Join us this Sunday</h2><p>Sunday School at 10:00 AM &middot; Worship at 11:00 AM &middot; {STREET}, Fall Branch</p></div>
-  <div class="btn-row"><a class="btn btn-gold" href="visit.html">Plan Your Visit {I("arrow")}</a><a class="btn btn-ghost" href="{DIRECTIONS}">Directions</a></div>
+  <div class="btn-row"><a class="btn btn-primary" href="visit.html">Plan Your Visit {I("arrow")}</a><a class="btn btn-ghost" href="{DIRECTIONS}">Directions</a></div>
  </div>
 </div></section>'''
 
@@ -195,7 +195,7 @@ home_hero = f'''<section class="hero">{LANDSCAPE}
   <span class="eyebrow">Fall Branch, Tennessee</span>
   <h1>Rooted in faith.<br><em class="accent">Growing in grace.</em></h1>
   <p>For more than 140 years, Lovelace Baptist Church has gathered on Ryan Road to worship Jesus, open God&rsquo;s Word, and care for one another. There&rsquo;s a place for you here.</p>
-  <div class="btn-row"><a class="btn btn-gold" href="visit.html">Plan Your Visit {I("arrow")}</a><a class="btn btn-ghost" href="about.html">Our Story</a></div>
+  <div class="btn-row"><a class="btn btn-primary" href="visit.html">Plan Your Visit {I("arrow")}</a><a class="btn btn-ghost" href="about.html">Our Story</a></div>
  </div></div>
 </section>
 <div class="times"><div class="container"><div class="times-card reveal">
@@ -267,7 +267,7 @@ home = f'''
     <li>{ic("clock")}<div><small>Sundays</small>Sunday School 10:00 AM &middot; Worship 11:00 AM</div></li>
     <li>{ic("phone")}<div><small>Call</small><a href="{TEL}">{PHONE}</a></div></li>
    </ul>
-   <div class="btn-row"><a class="btn btn-gold" href="visit.html">Plan Your Visit {I("arrow")}</a><a class="btn btn-outline" href="{DIRECTIONS}">Directions</a></div>
+   <div class="btn-row"><a class="btn btn-primary" href="visit.html">Plan Your Visit {I("arrow")}</a><a class="btn btn-outline" href="{DIRECTIONS}">Directions</a></div>
   </div>
   <iframe class="map" title="Map to {NAME}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="{MAP_EMBED}"></iframe>
  </div>
@@ -314,7 +314,7 @@ about = f'''
    <h2>Shepherding with the Word</h2>
    <p class="lead">Our pastor leads us in preaching, teaching, and caring for the church family.</p>
    <p>We&rsquo;d love for you to meet our pastor in person. Stop by on a Sunday, or call the church office to set up a time to talk.</p>
-   <div class="btn-row" style="margin-top:28px"><a class="btn btn-gold" href="{TEL}">{I("phone")} {PHONE}</a></div>
+   <div class="btn-row" style="margin-top:28px"><a class="btn btn-primary" href="{TEL}">{I("phone")} {PHONE}</a></div>
   </div>
   <div class="reveal d1">
    <div class="badges" style="grid-template-columns:1fr">
@@ -334,9 +334,9 @@ visit = f'''
 <section class="section"><div class="container">
  <div class="section-head center reveal"><span class="eyebrow">Service Times</span><h2>Gather with us</h2><p>Every week, we meet to study the Bible, worship together, and pray.</p></div>
  <div class="cards">
-  <div class="card reveal">{ic("book")}<h3>Sunday School</h3><p><strong style="color:var(--gold);font-size:1.1rem">Sundays &middot; 10:00 AM</strong><br>Bible study classes for all ages.</p></div>
-  <div class="card reveal d1">{ic("cross")}<h3>Worship Service</h3><p><strong style="color:var(--gold);font-size:1.1rem">Sundays &middot; 11:00 AM</strong><br>Singing, prayer, preaching, and the Lord&rsquo;s Supper.</p></div>
-  <div class="card reveal d2">{ic("users")}<h3>Bible Study</h3><p><strong style="color:var(--gold);font-size:1.1rem">Wednesdays &middot; 6:30 PM</strong><br>A midweek time to dig deeper and pray together.</p></div>
+  <div class="card reveal">{ic("book")}<h3>Sunday School</h3><p><strong style="color:var(--accent);font-size:1.1rem">Sundays &middot; 10:00 AM</strong><br>Bible study classes for all ages.</p></div>
+  <div class="card reveal d1">{ic("cross")}<h3>Worship Service</h3><p><strong style="color:var(--accent);font-size:1.1rem">Sundays &middot; 11:00 AM</strong><br>Singing, prayer, preaching, and the Lord&rsquo;s Supper.</p></div>
+  <div class="card reveal d2">{ic("users")}<h3>Bible Study</h3><p><strong style="color:var(--accent);font-size:1.1rem">Wednesdays &middot; 6:30 PM</strong><br>A midweek time to dig deeper and pray together.</p></div>
  </div>
 </div></section>
 
@@ -406,7 +406,7 @@ events = f'''
    <span class="eyebrow">Special Events</span>
    <h2>Stay in the loop</h2>
    <p class="lead">Revivals, homecomings, holiday services, and church family gatherings are announced on our Facebook page and during Sunday worship.</p>
-   <div class="btn-row" style="margin-top:26px"><a class="btn btn-gold" href="{FB}">{I("facebook")} Follow on Facebook</a><a class="btn btn-outline" href="{TEL}">Call {PHONE}</a></div>
+   <div class="btn-row" style="margin-top:26px"><a class="btn btn-primary" href="{FB}">{I("facebook")} Follow on Facebook</a><a class="btn btn-outline" href="{TEL}">Call {PHONE}</a></div>
   </div>
   <div class="panel reveal d1">
    <span class="eyebrow">This Week</span>
@@ -442,7 +442,7 @@ write("404.html", "Page Not Found", "Page not found.", "", current="",
       hero=f'''<section class="page-hero" style="min-height:80vh;display:flex;align-items:center">{LANDSCAPE}
  <div class="container"><span class="eyebrow">404</span><h1>This page has wandered off</h1>
  <p style="margin-bottom:30px">The page you&rsquo;re looking for doesn&rsquo;t exist, but you&rsquo;re always welcome here.</p>
- <div class="btn-row"><a class="btn btn-gold" href="index.html">Back to Home</a><a class="btn btn-ghost" href="visit.html">Plan a Visit</a></div></div>
+ <div class="btn-row"><a class="btn btn-primary" href="index.html">Back to Home</a><a class="btn btn-ghost" href="visit.html">Plan a Visit</a></div></div>
 </section>''')
 
 print("Built:", ", ".join(h for h, _ in NAV), "+ 404.html")
