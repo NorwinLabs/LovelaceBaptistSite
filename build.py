@@ -218,7 +218,7 @@ home = f'''
   <h2>There&rsquo;s a place for you at Lovelace</h2>
   <p class="lead">Whether you grew up in church or you&rsquo;re just beginning to ask questions about faith, we&rsquo;d be glad to have you with us.</p>
   <p>We&rsquo;re a Southern Baptist congregation in Fall Branch, part of the Holston Baptist Association and the Tennessee Baptist Convention. Our Sundays center on Bible teaching, heartfelt worship, and the simple joy of being together as a church family.</p>
-  <p class="signature">&mdash; Your friends at Lovelace Baptist</p>
+  <p class="signature">&mdash; Pastor Kyle Scott &amp; your Lovelace Baptist family</p>
  </div>
  <div class="panel reveal d1">
   <span class="eyebrow">Our Heritage</span>
@@ -316,9 +316,9 @@ about = f'''
  <div class="split">
   <div class="reveal">
    <span class="eyebrow">Our Pastor</span>
-   <h2>Shepherding with the Word</h2>
-   <p class="lead">Our pastor leads us in preaching, teaching, and caring for the church family.</p>
-   <p>We&rsquo;d love for you to meet our pastor in person. Stop by on a Sunday, or call the church office to set up a time to talk.</p>
+   <h2>Pastor Kyle Scott</h2>
+   <p class="lead">Pastor Kyle Scott leads our church family in preaching, teaching, and caring for one another.</p>
+   <p>Pastor Scott would love to meet you. Stop by on a Sunday, or call the church office to set up a time to talk.</p>
    <div class="btn-row" style="margin-top:28px"><a class="btn btn-primary" href="{TEL}">{I("phone")} {PHONE}</a></div>
   </div>
   <div class="reveal d1">
