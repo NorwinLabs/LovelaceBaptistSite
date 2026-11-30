@@ -1,0 +1,25 @@
+{
+  "events": [
+    {
+      "title": "Sunday School",
+      "repeat": "weekly",
+      "day": "Sunday",
+      "time": "10:00 AM",
+      "description": "Bible study classes for all ages."
+    },
+    {
+      "title": "Worship Service",
+      "repeat": "weekly",
+      "day": "Sunday",
+      "time": "11:00 AM",
+      "description": "Singing, prayer, preaching from God's Word, and the Lord's Supper."
+    },
+    {
+      "title": "Bible Study",
+      "repeat": "weekly",
+      "day": "Wednesday",
+      "time": "6:30 PM",
+      "description": "A midweek time to dig deeper into Scripture and pray together."
+    }
+  ]
+}

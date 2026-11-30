@@ -20,7 +20,7 @@ GIVE_URL = "https://give.tithe.ly/?formId=33d4d7ea-a119-4d89-b18e-54439591bc53"
 MAP_EMBED = "https://www.google.com/maps?q=930+Ryan+Road,+Fall+Branch,+TN+37656&amp;output=embed"
 
 NAV = [("index.html", "Home"), ("about.html", "About"), ("visit.html", "Plan a Visit"),
-       ("ministries.html", "Ministries"), ("events.html", "Events"), ("give.html", "Give"), ("contact.html", "Contact")]
+       ("ministries.html", "Ministries"), ("sermons.html", "Sermons"), ("events.html", "Events"), ("give.html", "Give"), ("contact.html", "Contact")]
 
 # ---------------------------------------------------------------- icons (stroke)
 ICONS = {
@@ -133,7 +133,7 @@ def head(title, desc):
 def header(current):
     links = "".join(
         f'<li><a href="{h}"{" aria-current=page" if h == current else ""}>{label}</a></li>'
-        for h, label in NAV)
+        for h, label in NAV if h != "index.html")
     return f'''<body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
@@ -142,7 +142,7 @@ def header(current):
   <div class="topbar-group"><a href="give.html">{I("gift")} Give</a><a href="{TEL}">{I("phone")} {PHONE}</a><a href="{FB}">{I("facebook")} Facebook</a></div>
  </div></div>
  <div class="navbar"><div class="container">
-  <a class="brand" href="index.html" aria-label="{NAME} home">{BRAND_MARK}<span><span class="brand-name">Lovelace</span><span class="brand-sub">Baptist Church &middot; Fall Branch, TN</span></span></a>
+  <a class="brand" href="index.html" aria-label="{NAME} home">{BRAND_MARK}<span><span class="brand-name">Lovelace</span><span class="brand-sub">Baptist Church<span class="brand-loc"> &middot; Fall Branch, TN</span></span></span></a>
   <button class="menu-toggle" aria-expanded="false" aria-controls="nav" aria-label="Open menu"><span></span></button>
   <ul class="nav" id="nav">{links}<li><a class="btn btn-primary" href="visit.html">Visit Us</a></li></ul>
  </div></div>
@@ -154,7 +154,7 @@ def footer():
  <div class="container">
   <div class="footer-grid">
    <div class="footer-brand">
-    <a class="brand" href="index.html">{BRAND_MARK}<span><span class="brand-name">Lovelace</span><span class="brand-sub">Baptist Church &middot; Fall Branch, TN</span></span></a>
+    <a class="brand" href="index.html">{BRAND_MARK}<span><span class="brand-name">Lovelace</span><span class="brand-sub">Baptist Church<span class="brand-loc"> &middot; Fall Branch, TN</span></span></span></a>
     <p>A Southern Baptist church family gathering on Ryan Road to worship Jesus, open God&rsquo;s Word, and care for one another.</p>
     <div class="social"><a href="{FB}" aria-label="Facebook">{I("facebook")}</a><a href="{TEL}" aria-label="Call the church">{I("phone")}</a><a href="{DIRECTIONS}" aria-label="Directions">{I("nav")}</a></div>
    </div>
@@ -396,14 +396,11 @@ write("ministries.html", "Ministries", "Ministries at Lovelace Baptist Church: c
 
 # ---------------------------------------------------------------- Events
 events = f'''
-<section class="section"><div class="container" style="max-width:920px">
- <div class="section-head reveal"><span class="eyebrow">Weekly Schedule</span><h2>Every week at Lovelace</h2></div>
- <div class="schedule reveal">
-  <div class="sched-row"><div class="sched-day"><small>Sun</small><b>Weekly</b></div><div><h3>Sunday School</h3><p>Bible study classes for children, youth, and adults.</p></div><div class="sched-time">10:00 AM</div></div>
-  <div class="sched-row"><div class="sched-day"><small>Sun</small><b>Weekly</b></div><div><h3>Worship Service &amp; the Lord&rsquo;s Supper</h3><p>Singing, prayer, and preaching from God&rsquo;s Word.</p></div><div class="sched-time">11:00 AM</div></div>
-  <div class="sched-row"><div class="sched-day"><small>Wed</small><b>Weekly</b></div><div><h3>Bible Study &amp; Prayer</h3><p>A midweek time to grow deeper together.</p></div><div class="sched-time">6:30 PM</div></div>
- </div>
+<section class="section"><div class="container">
+ <div class="section-head reveal"><span class="eyebrow">Church Calendar</span><h2>What&rsquo;s happening at Lovelace</h2><p>Tap any day to see what&rsquo;s planned. Weekly gatherings and special events are all here.</p></div>
+ <div id="calendar" class="cal-wrap"><noscript><p>Turn on JavaScript to view the calendar, or call {PHONE} for event details.</p></noscript></div>
 </div></section>
+<script src="js/calendar.js" defer></script>
 
 <section class="section bg-cream"><div class="container">
  <div class="split even">
@@ -424,8 +421,18 @@ events = f'''
   </div>
  </div>
 </div></section>'''
-write("events.html", "Events", "Weekly schedule and special events at Lovelace Baptist Church in Fall Branch, Tennessee.",
+write("events.html", "Events", "Church calendar, weekly schedule and special events at Lovelace Baptist Church in Fall Branch, Tennessee.",
       events, hero=page_hero("Gather With Us", "Our weekly rhythm of worship, study, and prayer &mdash; plus special events throughout the year.", "Events"))
+
+# ---------------------------------------------------------------- Sermons
+sermons = f'''
+<section class="section"><div class="container">
+ <div id="sermons" data-facebook="{FB}"><noscript><p>Turn on JavaScript to watch sermons here.</p></noscript></div>
+</div></section>
+<script src="js/sermons.js" defer></script>
+{cta()}'''
+write("sermons.html", "Sermons", "Watch the latest sermons from Lovelace Baptist Church in Fall Branch, Tennessee.",
+      sermons, hero=page_hero("Sermons", "Missed a Sunday or want to hear a message again? Watch our latest sermons here.", "Sermons"))
 
 # ---------------------------------------------------------------- Contact
 contact = f'''

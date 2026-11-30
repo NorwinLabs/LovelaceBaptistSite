@@ -297,3 +297,94 @@ em.accent{font-style:italic;color:var(--accent-2)}
 .secure-note{display:flex;align-items:center;gap:8px;margin-top:18px;font-size:.88rem;color:var(--muted)}
 .secure-note .icon{width:16px;height:16px}
 @media (max-width:1100px) and (min-width:961px){.nav a{padding:10px 10px;font-size:.88rem}.nav .btn{margin-left:6px;padding:11px 18px}}
+
+/* Sermons */
+.featured{display:grid;grid-template-columns:1.55fr 1fr;gap:56px;align-items:center}
+.featured h2{font-size:clamp(1.9rem,3.2vw,2.6rem)}
+.player{position:relative;aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:#000;box-shadow:var(--shadow)}
+.player img{width:100%;height:100%;object-fit:cover}
+.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.player .play{position:absolute;inset:0;display:grid;place-items:center;border:0;cursor:pointer;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.4))}
+.play-badge{display:grid;place-items:center;width:86px;height:86px;border-radius:50%;background:var(--accent);color:#fff;box-shadow:0 14px 30px -10px rgba(0,0,0,.6);transition:transform .25s}
+.play-badge svg{width:38px;height:38px;margin-left:5px}
+.player .play:hover .play-badge{transform:scale(1.08)}
+.sermon-date{font-size:.88rem;font-weight:600;letter-spacing:.04em;color:var(--accent);margin:0 0 14px}
+.featured-info .btn-row{margin-top:24px}
+.sermon-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.sermon{display:block;padding:0;text-align:left;font:inherit;color:inherit;background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden;cursor:pointer;transition:transform .3s,box-shadow .3s}
+.sermon:hover{transform:translateY(-4px);box-shadow:0 24px 44px -26px rgba(20,35,58,.35)}
+.sermon .thumb{position:relative;aspect-ratio:16/9;background:#1b2433}
+.sermon .thumb img{width:100%;height:100%;object-fit:cover}
+.play-badge.sm{position:absolute;left:50%;top:50%;width:54px;height:54px;transform:translate(-50%,-50%) scale(.9);opacity:0;transition:opacity .25s,transform .25s}
+.play-badge.sm svg{width:24px;height:24px;margin-left:3px}
+.sermon:hover .play-badge.sm,.sermon:focus-visible .play-badge.sm{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.sermon-body{padding:20px 22px 22px}
+.sermon-body h3{font-size:1.3rem;margin:0 0 6px}
+.sermon-body .sermon-date{margin:0}
+.empty-state{max-width:660px;margin:0 auto;text-align:center;background:var(--paper);border:1px solid var(--line);border-radius:26px;padding:60px 40px;box-shadow:var(--shadow)}
+.empty-state .eyebrow::after{content:"";width:30px;height:1px;background:currentColor}
+@media (max-width:960px){.featured{grid-template-columns:1fr;gap:32px}.sermon-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.sermon-grid{grid-template-columns:1fr}.empty-state{padding:44px 24px}}
+
+/* Calendar */
+.cal-wrap{display:grid;grid-template-columns:1.65fr 1fr;gap:32px;align-items:start}
+.cal{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:28px;box-shadow:var(--shadow)}
+.cal-head{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:20px}
+.cal-title{margin:0;font-size:2rem}
+.cal-nav{display:flex;gap:8px}
+.cal-btn,.cal-today{height:42px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--navy);font:600 .9rem var(--sans);cursor:pointer;transition:background .2s,border-color .2s}
+.cal-btn{width:42px;font-size:1.4rem;line-height:1}
+.cal-today{padding:0 18px}
+.cal-btn:hover,.cal-today:hover{border-color:var(--navy);background:var(--bg)}
+.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.cal-dow{text-align:center;font-size:.7rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding-bottom:8px}
+.cal-day{display:flex;flex-direction:column;gap:4px;min-height:98px;padding:8px;border-radius:12px;border:1px solid transparent;background:var(--bg);color:var(--ink);font:inherit;text-align:left;cursor:pointer;overflow:hidden;transition:background .2s,border-color .2s}
+.cal-day:hover{background:var(--paper);border-color:var(--line)}
+.cal-day.out{opacity:.38}
+.cal-day.sel{background:var(--paper);border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.cal-day .num{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;font-size:.85rem;font-weight:600}
+.cal-day.today .num{background:var(--accent);color:#fff}
+.chip{display:block;max-width:100%;padding:3px 7px;border-radius:6px;background:#e6ecf4;color:var(--navy);font-size:.7rem;font-weight:500;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip.special{background:var(--accent-soft);color:var(--accent-dark);font-weight:600}
+.more{font-size:.68rem;color:var(--muted);padding-left:2px}
+.dots{display:none;gap:3px;justify-content:center}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#7b8ba3}
+.dot.special{background:var(--accent)}
+.cal-legend{display:flex;gap:22px;margin-top:18px;font-size:.82rem;color:var(--muted)}
+.cal-legend span{display:inline-flex;align-items:center;gap:8px}
+.cal-side{display:grid;gap:24px}
+.side-card{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:28px}
+.side-card h3{font-size:1.6rem;margin:0}
+.side-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:8px}
+.side-reset{border:0;background:none;color:var(--accent);font:600 .85rem var(--sans);cursor:pointer;padding:0}
+.ev-list,.weekly-list{list-style:none;margin:0;padding:0}
+.ev{display:grid;grid-template-columns:56px 1fr;gap:16px;padding:16px 0;border-top:1px solid var(--line)}
+.ev:first-child{border-top:0}
+.ev-date{text-align:center;background:var(--cream);border-radius:12px;padding:8px 4px;height:max-content}
+.ev.special .ev-date{background:var(--accent-soft)}
+.ev-date small{display:block;font-size:.66rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.ev-date b{display:block;font-family:var(--serif);font-size:1.6rem;line-height:1.1;color:var(--navy)}
+.ev h4{margin:0;font-family:var(--serif);font-size:1.3rem;font-weight:600;color:var(--navy);line-height:1.2}
+.ev-meta{font-size:.85rem;color:var(--muted);margin-top:2px}
+.ev p{margin:6px 0 0;font-size:.92rem;color:var(--ink-2)}
+.ev-empty{padding:12px 0 4px;color:var(--muted);font-size:.95rem}
+.weekly-list{margin-top:14px}
+.weekly-list li{display:grid;grid-template-columns:48px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line);font-size:.95rem}
+.weekly-list li:first-child{border-top:0}
+.wk-day{font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.wk-title{font-weight:500}
+.wk-time{color:var(--muted);font-size:.88rem;white-space:nowrap}
+@media (max-width:960px){.cal-wrap{grid-template-columns:1fr}}
+@media (max-width:700px){
+  .cal{padding:16px 12px}
+  .cal-title{font-size:1.5rem}
+  .cal-today{padding:0 12px}
+  .cal-grid{gap:3px}
+  .cal-day{min-height:54px;padding:6px 2px;align-items:center;gap:5px}
+  .chip,.more{display:none}
+  .dots{display:flex}
+  .side-card{padding:22px}
+}
+@media (max-width:520px){.brand-loc{display:none}}
+.chip{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:normal;overflow-wrap:normal;hyphens:auto}
+.sermon{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;width:100%}

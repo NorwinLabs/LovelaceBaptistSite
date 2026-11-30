@@ -2,6 +2,8 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: "17 */6 * * *"   # every 6 hours: pick up new sermon videos
   workflow_dispatch:
 permissions:
   contents: read
@@ -18,6 +20,10 @@ jobs:
       url: ${{ steps.d.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - name: Check events file is valid
+        run: python3 -c "import json; json.load(open('data/events.json'))"
+      - name: Fetch latest sermons from YouTube
+        run: python3 tools/fetch_sermons.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
