@@ -138,7 +138,7 @@ def header(current):
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
  <div class="topbar"><div class="container">
-  <div class="topbar-group"><span>{I("clock")} Sundays 10 &amp; 11 AM &middot; Wednesdays 6:30 PM</span><a href="{DIRECTIONS}">{I("pin")} {STREET}, {CITY}</a></div>
+  <div class="topbar-group"><span>{I("clock")} Sundays 10 AM, 11 AM &amp; 6 PM &middot; Wednesdays 6:30 PM</span><a href="{DIRECTIONS}">{I("pin")} {STREET}, {CITY}</a></div>
   <div class="topbar-group"><a href="give.html">{I("gift")} Give</a><a href="{TEL}">{I("phone")} {PHONE}</a><a href="{FB}">{I("facebook")} Facebook</a></div>
  </div></div>
  <div class="navbar"><div class="container">
@@ -159,7 +159,7 @@ def footer():
     <div class="social"><a href="{FB}" aria-label="Facebook">{I("facebook")}</a><a href="{TEL}" aria-label="Call the church">{I("phone")}</a><a href="{DIRECTIONS}" aria-label="Directions">{I("nav")}</a></div>
    </div>
    <div><h4>Visit</h4><ul class="footer-list"><li>{STREET}<br>{CITY}</li><li><a href="{TEL}">{PHONE}</a></li><li><a href="{DIRECTIONS}">Get directions &rarr;</a></li></ul></div>
-   <div><h4>Gather</h4><ul class="footer-list"><li><b>Sunday School</b><br>Sundays, 10:00 AM</li><li><b>Worship</b><br>Sundays, 11:00 AM</li><li><b>Bible Study</b><br>Wednesdays, 6:30 PM</li></ul></div>
+   <div><h4>Gather</h4><ul class="footer-list"><li><b>Sunday School</b><br>Sundays, 10:00 AM</li><li><b>Worship</b><br>Sundays, 11:00 AM</li><li><b>Evening Service</b><br>Sundays, 6:00 PM</li><li><b>Bible Study</b><br>Wednesdays, 6:30 PM</li></ul></div>
    <div><h4>Explore</h4><ul class="footer-list">{"".join(f'<li><a href="{h}">{l}</a></li>' for h, l in NAV)}</ul></div>
   </div>
   <div class="footer-bottom"><span>&copy; 2026 {NAME}. All rights reserved.</span><span>Managed by Norwin Labs</span></div>
@@ -182,7 +182,7 @@ def page_hero(title, sub, crumb):
 def cta():
     return f'''<section class="section-sm"><div class="container">
  <div class="cta reveal">
-  <div><h2>Join us this Sunday</h2><p>Sunday School at 10:00 AM &middot; Worship at 11:00 AM &middot; {STREET}, Fall Branch</p></div>
+  <div><h2>Join us this Sunday</h2><p>Sunday School 10:00 AM &middot; Worship 11:00 AM &middot; Evening Service 6:00 PM</p></div>
   <div class="btn-row"><a class="btn btn-primary" href="visit.html">Plan Your Visit {I("arrow")}</a><a class="btn btn-ghost" href="{DIRECTIONS}">Directions</a></div>
  </div>
 </div></section>'''
@@ -205,7 +205,7 @@ home_hero = f'''<section class="hero">{LANDSCAPE}
 </section>
 <div class="times"><div class="container"><div class="times-card reveal">
  <div class="time">{ic("book")}<div><div class="time-label">Sunday School</div><div class="time-value">10:00 AM</div><div class="time-day">Every Sunday</div></div></div>
- <div class="time">{ic("cross")}<div><div class="time-label">Worship Service</div><div class="time-value">11:00 AM</div><div class="time-day">Every Sunday</div></div></div>
+ <div class="time">{ic("cross")}<div><div class="time-label">Worship Services</div><div class="time-value">11 AM &amp; 6 PM</div><div class="time-day">Every Sunday</div></div></div>
  <div class="time">{ic("users")}<div><div class="time-label">Bible Study</div><div class="time-value">6:30 PM</div><div class="time-day">Every Wednesday</div></div></div>
  <div class="time">{ic("pin")}<div><div class="time-label">Find Us</div><div class="time-value">{STREET}<br>Fall Branch, TN</div><a href="{DIRECTIONS}">Get directions &rarr;</a></div></div>
 </div></div></div>'''
@@ -269,7 +269,7 @@ home = f'''
    <p class="muted">Arrive a few minutes early and someone will be happy to help you find your way.</p>
    <ul class="contact-list">
     <li>{ic("pin")}<div><small>Address</small><a href="{DIRECTIONS}">{STREET}, {CITY}</a></div></li>
-    <li>{ic("clock")}<div><small>Sundays</small>Sunday School 10:00 AM &middot; Worship 11:00 AM</div></li>
+    <li>{ic("clock")}<div><small>Sundays</small>Sunday School 10:00 AM &middot; Worship 11:00 AM &amp; 6:00 PM</div></li>
     <li>{ic("phone")}<div><small>Call</small><a href="{TEL}">{PHONE}</a></div></li>
    </ul>
    <div class="btn-row"><a class="btn btn-primary" href="visit.html">Plan Your Visit {I("arrow")}</a><a class="btn btn-outline" href="{DIRECTIONS}">Directions</a></div>
@@ -278,7 +278,7 @@ home = f'''
  </div>
 </div></section>'''
 write("index.html", "Home",
-      "Lovelace Baptist Church in Fall Branch, Tennessee. Sunday School 10 AM, Worship 11 AM, Wednesday Bible Study 6:30 PM. You're welcome here.",
+      "Lovelace Baptist Church in Fall Branch, Tennessee. Sunday School 10 AM, Worship 11 AM, Evening Service 6 PM, Wednesday Bible Study 6:30 PM. You're welcome here.",
       home, hero=home_hero)
 
 # ---------------------------------------------------------------- About
@@ -338,9 +338,10 @@ write("about.html", "About", "The story and beliefs of Lovelace Baptist Church, 
 visit = f'''
 <section class="section"><div class="container">
  <div class="section-head center reveal"><span class="eyebrow">Service Times</span><h2>Gather with us</h2><p>Every week, we meet to study the Bible, worship together, and pray.</p></div>
- <div class="cards">
+ <div class="cards four">
   <div class="card reveal">{ic("book")}<h3>Sunday School</h3><p><strong style="color:var(--accent);font-size:1.1rem">Sundays &middot; 10:00 AM</strong><br>Bible study classes for all ages.</p></div>
   <div class="card reveal d1">{ic("cross")}<h3>Worship Service</h3><p><strong style="color:var(--accent);font-size:1.1rem">Sundays &middot; 11:00 AM</strong><br>Singing, prayer, preaching, and the Lord&rsquo;s Supper.</p></div>
+  <div class="card reveal d1">{ic("clock")}<h3>Evening Service</h3><p><strong style="color:var(--accent);font-size:1.1rem">Sundays &middot; 6:00 PM</strong><br>Close the Lord&rsquo;s Day with evening worship and preaching.</p></div>
   <div class="card reveal d2">{ic("users")}<h3>Bible Study</h3><p><strong style="color:var(--accent);font-size:1.1rem">Wednesdays &middot; 6:30 PM</strong><br>A midweek time to dig deeper and pray together.</p></div>
  </div>
 </div></section>
@@ -353,7 +354,7 @@ visit = f'''
   <div class="faq" style="margin-top:30px">
    <details open><summary>What should I wear?</summary><p>Come as you are. You&rsquo;ll see everything from jeans to Sunday best &mdash; what matters is that you&rsquo;re here.</p></details>
    <details><summary>Is there something for my kids?</summary><p>Absolutely. Children are welcome in our services, and we have classes for children during Sunday School. Just ask when you arrive.</p></details>
-   <details><summary>What happens during the worship service?</summary><p>Our 11:00 AM service includes congregational singing, prayer, Bible-centered preaching, and the Lord&rsquo;s Supper.</p></details>
+   <details><summary>What happens during the worship service?</summary><p>Our 11:00 AM service includes congregational singing, prayer, Bible-centered preaching, and the Lord&rsquo;s Supper. We gather again Sunday evenings at 6:00 PM.</p></details>
    <details><summary>Do I need to be a member to attend?</summary><p>Not at all. Everyone is welcome at every gathering &mdash; members, guests, and the simply curious.</p></details>
    <details><summary>Can I talk to someone before I come?</summary><p>Of course. Call the church at <a href="{TEL}">{PHONE}</a>. Office hours are by appointment.</p></details>
   </div>
@@ -414,7 +415,7 @@ events = f'''
    <span class="eyebrow">This Week</span>
    <h3 style="font-size:2rem">Join us at Lovelace</h3>
    <ul class="facts">
-    <li><b>Sun</b><span>Sunday School 10:00 AM<br>Worship 11:00 AM</span></li>
+    <li><b>Sun</b><span>Sunday School 10:00 AM<br>Worship 11:00 AM<br>Evening Service 6:00 PM</span></li>
     <li><b>Wed</b><span>Bible Study 6:30 PM</span></li>
     <li><b>Where</b><span>{STREET}<br>{CITY}</span></li>
    </ul>

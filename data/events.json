@@ -15,6 +15,13 @@
       "description": "Singing, prayer, preaching from God's Word, and the Lord's Supper."
     },
     {
+      "title": "Sunday Evening Service",
+      "repeat": "weekly",
+      "day": "Sunday",
+      "time": "6:00 PM",
+      "description": "Evening worship, prayer, and preaching from God's Word."
+    },
+    {
       "title": "Bible Study",
       "repeat": "weekly",
       "day": "Wednesday",

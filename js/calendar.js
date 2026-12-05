@@ -143,13 +143,13 @@
         cell.appendChild(el('span', 'num', day.getDate()));
         var dots = el('span', 'dots');
         todays.forEach(function (o, i) {
-          if (i < 2) {
+          if (i < 3) {
             var chip = el('span', 'chip' + (o.weekly ? '' : ' special'), o.ev.title);
             cell.appendChild(chip);
           }
           if (i < 4) dots.appendChild(el('i', 'dot' + (o.weekly ? '' : ' special')));
         });
-        if (todays.length > 2) cell.appendChild(el('span', 'more', '+' + (todays.length - 2) + ' more'));
+        if (todays.length > 3) cell.appendChild(el('span', 'more', '+' + (todays.length - 3) + ' more'));
         cell.appendChild(dots);
         cell.onclick = function () {
           selected = day;
