@@ -392,3 +392,23 @@ em.accent{font-style:italic;color:var(--accent-2)}
 .cards.four .card{padding:34px 26px}
 @media (max-width:1100px){.cards.four{grid-template-columns:1fr 1fr}}
 @media (max-width:620px){.cards.four{grid-template-columns:1fr}}
+
+/* Mission / motto band */
+.motto{position:relative;overflow:hidden;background:var(--navy);color:#fff;padding:120px 0}
+.motto::before{content:"";position:absolute;width:560px;height:560px;left:-220px;top:-260px;border-radius:50%;border:1px solid rgba(255,90,78,.22)}
+.motto::after{content:"";position:absolute;width:420px;height:420px;right:-160px;bottom:-240px;border-radius:50%;border:1px solid rgba(255,90,78,.18)}
+.motto .container{position:relative;z-index:1}
+.motto-head{max-width:720px;margin:0 auto 64px;text-align:center}
+.motto-head .brand-mark{width:76px;height:76px;margin:0 auto 22px}
+.motto-head .eyebrow{color:var(--accent-2)}
+.motto-head .eyebrow::after{content:"";width:30px;height:1px;background:currentColor}
+.motto h2{color:#fff;font-size:clamp(2.6rem,5.4vw,4.2rem);margin-bottom:.35em}
+.motto h2 em{font-style:italic}
+.motto-head p{color:rgba(255,255,255,.82);font-size:1.12rem;margin:0}
+.motto-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.motto-item{text-align:center;padding:36px 28px;border-radius:20px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
+.motto-item .ic{margin:0 auto 18px;width:56px;height:56px;border-radius:16px;background:rgba(255,74,61,.14);color:var(--accent-2)}
+.motto-item h3{color:#fff;font-size:1.5rem;margin-bottom:.3em}
+.motto-item p{margin:0;color:rgba(255,255,255,.75)}
+.footer-motto{font-family:var(--serif);font-style:italic;font-size:1.35rem;color:var(--accent-2);margin:18px 0 0!important}
+@media (max-width:860px){.motto-grid{grid-template-columns:1fr}.motto{padding:90px 0}}

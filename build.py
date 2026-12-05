@@ -106,7 +106,7 @@ LANDSCAPE = '''<svg class="hero-art" viewBox="0 0 1440 640" preserveAspectRatio=
 
 # ---------------------------------------------------------------- layout
 def head(title, desc):
-    full = NAME if title == "Home" else f"{title} | {NAME}"
+    full = f"{NAME} | Sowing God\u2019s Love" if title == "Home" else f"{title} | {NAME}"
     return f'''<!doctype html>
 <html lang="en">
 <head>
@@ -155,6 +155,7 @@ def footer():
   <div class="footer-grid">
    <div class="footer-brand">
     <a class="brand" href="index.html">{BRAND_MARK}<span><span class="brand-name">Lovelace</span><span class="brand-sub">Baptist Church<span class="brand-loc"> &middot; Fall Branch, TN</span></span></span></a>
+    <p class="footer-motto">Sowing God&rsquo;s Love</p>
     <p>A Southern Baptist church family gathering on Ryan Road to worship Jesus, open God&rsquo;s Word, and care for one another.</p>
     <div class="social"><a href="{FB}" aria-label="Facebook">{I("facebook")}</a><a href="{TEL}" aria-label="Call the church">{I("phone")}</a><a href="{DIRECTIONS}" aria-label="Directions">{I("nav")}</a></div>
    </div>
@@ -198,8 +199,8 @@ def write(fn, title, desc, body, current=None, hero=None):
 home_hero = f'''<section class="hero">{LANDSCAPE}
  <div class="container"><div class="hero-content">
   <span class="eyebrow">Fall Branch, Tennessee</span>
-  <h1>Rooted in faith.<br><em class="accent">Growing in grace.</em></h1>
-  <p>For more than 140 years, Lovelace Baptist Church has gathered on Ryan Road to worship Jesus, open God&rsquo;s Word, and care for one another. There&rsquo;s a place for you here.</p>
+  <h1>Sowing<br><em class="accent">God&rsquo;s Love</em></h1>
+  <p>For more than 140 years, Lovelace Baptist Church has gathered on Ryan Road to worship Jesus, open God&rsquo;s Word, and sow His love in our community. There&rsquo;s a place for you here.</p>
   <div class="btn-row"><a class="btn btn-primary" href="visit.html">Plan Your Visit {I("arrow")}</a><a class="btn btn-ghost" href="about.html">Our Story</a></div>
  </div></div>
 </section>
@@ -232,6 +233,20 @@ home = f'''
  </div>
 </div></section>
 
+<section class="motto"><div class="container">
+ <div class="motto-head reveal">
+  {BRAND_MARK}
+  <span class="eyebrow">Our Mission</span>
+  <h2><em>Sowing God&rsquo;s Love</em></h2>
+  <p>Our logo shows a needle and thread forming a cross through a heart. Like thread drawn through cloth, we want the love of Jesus to run through everything we do &mdash; stitching hearts to Him and to one another.</p>
+ </div>
+ <div class="motto-grid">
+  <div class="motto-item reveal">{ic("heart")}<h3>In our church family</h3><p>Caring for one another through prayer, fellowship, and a helping hand.</p></div>
+  <div class="motto-item reveal d1">{ic("home")}<h3>In Fall Branch</h3><p>Being good neighbors and sharing the hope of Jesus right here at home.</p></div>
+  <div class="motto-item reveal d2">{ic("globe")}<h3>Around the world</h3><p>Supporting missions so the gospel reaches every nation.</p></div>
+ </div>
+</div></section>
+
 <section class="section bg-cream"><div class="container">
  <div class="section-head center reveal"><span class="eyebrow">What to Expect</span><h2>Simple, sincere, centered on Christ</h2><p>Visiting a new church can feel like a big step. Here&rsquo;s what you&rsquo;ll find when you walk through our doors.</p></div>
  <div class="cards">
@@ -257,8 +272,8 @@ home = f'''
 </div></section>
 
 <section class="verse"><div class="container reveal">
- <blockquote>I was glad when they said unto me, Let us go into the house of the <span style="font-variant:small-caps">Lord</span>.</blockquote>
- <cite>Psalm 122:1</cite>
+ <blockquote>And let us not be weary in well doing: for in due season we shall reap, if we faint not.</blockquote>
+ <cite>Galatians 6:9</cite>
 </div></section>
 
 <section class="section bg-cream"><div class="container">
@@ -278,7 +293,7 @@ home = f'''
  </div>
 </div></section>'''
 write("index.html", "Home",
-      "Lovelace Baptist Church in Fall Branch, Tennessee. Sunday School 10 AM, Worship 11 AM, Evening Service 6 PM, Wednesday Bible Study 6:30 PM. You're welcome here.",
+      "Lovelace Baptist Church: Sowing God's Love in Fall Branch, Tennessee. Sunday School 10 AM, Worship 11 AM, Evening Service 6 PM, Wednesday Bible Study 6:30 PM. You're welcome here.",
       home, hero=home_hero)
 
 # ---------------------------------------------------------------- About
@@ -289,7 +304,7 @@ about = f'''
   <h2>More than a century on Ryan Road</h2>
   <p class="lead">Generations of families have worshiped, prayed, married, and grown up in faith at Lovelace Baptist Church.</p>
   <p>What started as a small Sabbath school at Cave Springs grew into the congregation that took the Lovelace name in 1880. Through seasons of growth and hardship &mdash; including a fire in 1967 &mdash; God has kept this church family together, and in 1977 we dedicated the building where we worship today.</p>
-  <p>Today we&rsquo;re a Southern Baptist church committed to the same things that have always mattered here: the gospel of Jesus Christ, the teaching of God&rsquo;s Word, and loving our neighbors in Fall Branch and beyond.</p>
+  <p>Today we&rsquo;re a Southern Baptist church committed to the same things that have always mattered here: the gospel of Jesus Christ, the teaching of God&rsquo;s Word, and loving our neighbors in Fall Branch and beyond. Our motto says it simply: <strong>Sowing God&rsquo;s Love</strong>.</p>
  </div>
  <ol class="timeline reveal d1">
   <li><div class="tl-year">Early days</div><h3>A Sabbath school at Cave Springs</h3><p>Neighbors gather to study the Bible together &mdash; the seed of our church.</p></li>
@@ -369,6 +384,11 @@ visit = f'''
    <li style="padding-bottom:0"><b>Stay a while</b>We&rsquo;d love to meet you and answer any questions after the service.</li>
   </ol>
  </div>
+</div></section>
+
+<section class="verse"><div class="container reveal">
+ <blockquote>I was glad when they said unto me, Let us go into the house of the <span style="font-variant:small-caps">Lord</span>.</blockquote>
+ <cite>Psalm 122:1</cite>
 </div></section>
 
 <section class="section"><div class="container">
@@ -456,7 +476,7 @@ give = f'''
  <div class="reveal">
   <span class="eyebrow">Give Online</span>
   <h2>Giving made simple</h2>
-  <p class="lead">Your tithes and offerings support the worship, teaching, and ministries of Lovelace Baptist Church, and help share the gospel in Fall Branch and around the world.</p>
+  <p class="lead">Your tithes and offerings help us keep sowing God&rsquo;s love. They support the worship, teaching, and ministries of Lovelace Baptist Church, and help share the gospel in Fall Branch and around the world.</p>
   <p>Give securely online through Tithe.ly from any phone, tablet, or computer. Tap the button below, or scan the QR code with your phone&rsquo;s camera.</p>
   <div class="btn-row" style="margin-top:30px"><a class="btn btn-primary" href="{GIVE_URL}" target="_blank" rel="noopener">{I("gift")} Give Online</a></div>
   <p class="secure-note">{I("lock")} Secure giving powered by Tithe.ly</p>
