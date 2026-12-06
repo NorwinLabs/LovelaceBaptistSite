@@ -412,3 +412,11 @@ em.accent{font-style:italic;color:var(--accent-2)}
 .motto-item p{margin:0;color:rgba(255,255,255,.75)}
 .footer-motto{font-family:var(--serif);font-style:italic;font-size:1.35rem;color:var(--accent-2);margin:18px 0 0!important}
 @media (max-width:860px){.motto-grid{grid-template-columns:1fr}.motto{padding:90px 0}}
+
+/* Numerals: Cormorant's old-style figures make "11" read like "II" — use lining figures,
+   and set service times in the sans-serif for clarity. */
+h1,h2,h3,h4,.big-year,.tl-year,.facts b,.ev-date b,.sched-day b,.cal-title,.brand-name{font-variant-numeric:lining-nums}
+.time-value,.sched-time{font-family:var(--sans);font-weight:600;font-size:1.45rem;letter-spacing:-.01em;font-variant-numeric:lining-nums tabular-nums}
+.time:last-child .time-value{font-family:var(--serif);font-size:1.35rem;letter-spacing:0}
+.sched-time{font-size:1.3rem}
+.ev-date b{font-family:var(--sans);font-weight:600;font-size:1.35rem}
