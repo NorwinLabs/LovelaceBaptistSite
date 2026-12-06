@@ -163,7 +163,7 @@ def footer():
    <div><h4>Gather</h4><ul class="footer-list"><li><b>Sunday School</b><br>Sundays, 10:00 AM</li><li><b>Worship</b><br>Sundays, 11:00 AM</li><li><b>Evening Service</b><br>Sundays, 6:00 PM</li><li><b>Bible Study</b><br>Wednesdays, 6:30 PM</li></ul></div>
    <div><h4>Explore</h4><ul class="footer-list">{"".join(f'<li><a href="{h}">{l}</a></li>' for h, l in NAV)}</ul></div>
   </div>
-  <div class="footer-bottom"><span>&copy; 2026 {NAME}. All rights reserved.</span><span>Managed by Norwin Labs</span></div>
+  <div class="footer-bottom"><span>&copy; 2026 {NAME}. All rights reserved.</span><span>Managed by <a href="https://norwinlabs.com" target="_blank" rel="noopener">Norwin Labs</a></span></div>
  </div>
 </footer>
 <script src="js/main.js"></script>
