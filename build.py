@@ -346,7 +346,7 @@ about = f'''
  </div>
 </div></section>
 {cta()}'''
-write("about.html", "About", "The story and beliefs of Lovelace Baptist Church, a Baptist congregation in Fall Branch, Tennessee since 1880.",
+write("about.html", "About", "The story and beliefs of Lovelace Baptist Church, serving Fall Branch, Tennessee since 1880.",
       about, hero=page_hero("Our Story", "A Baptist church family in Fall Branch, Tennessee &mdash; rooted in God&rsquo;s Word since 1880.", "About"))
 
 # ---------------------------------------------------------------- Visit
