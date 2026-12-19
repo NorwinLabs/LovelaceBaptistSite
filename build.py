@@ -156,7 +156,7 @@ def footer():
    <div class="footer-brand">
     <a class="brand" href="index.html">{BRAND_MARK}<span><span class="brand-name">Lovelace</span><span class="brand-sub">Baptist Church<span class="brand-loc"> &middot; Fall Branch, TN</span></span></span></a>
     <p class="footer-motto">Sowing God&rsquo;s Love</p>
-    <p>A Southern Baptist church family gathering on Ryan Road to worship Jesus, open God&rsquo;s Word, and care for one another.</p>
+    <p>A Baptist church family gathering on Ryan Road to worship Jesus, open God&rsquo;s Word, and care for one another.</p>
     <div class="social"><a href="{FB}" aria-label="Facebook">{I("facebook")}</a><a href="{TEL}" aria-label="Call the church">{I("phone")}</a><a href="{DIRECTIONS}" aria-label="Directions">{I("nav")}</a></div>
    </div>
    <div><h4>Visit</h4><ul class="footer-list"><li>{STREET}<br>{CITY}</li><li><a href="{TEL}">{PHONE}</a></li><li><a href="{DIRECTIONS}">Get directions &rarr;</a></li></ul></div>
@@ -218,7 +218,7 @@ home = f'''
   <span class="eyebrow">Welcome</span>
   <h2>There&rsquo;s a place for you at Lovelace</h2>
   <p class="lead">Whether you grew up in church or you&rsquo;re just beginning to ask questions about faith, we&rsquo;d be glad to have you with us.</p>
-  <p>We&rsquo;re a Southern Baptist congregation in Fall Branch. Our Sundays center on Bible teaching, heartfelt worship, and the simple joy of being together as a church family.</p>
+  <p>We&rsquo;re a Baptist congregation in Fall Branch. Our Sundays center on Bible teaching, heartfelt worship, and the simple joy of being together as a church family.</p>
   <p class="signature">&mdash; Pastor Kyle Scott &amp; your Lovelace Baptist family</p>
  </div>
  <div class="panel reveal d1">
@@ -304,7 +304,7 @@ about = f'''
   <h2>More than a century on Ryan Road</h2>
   <p class="lead">Generations of families have worshiped, prayed, married, and grown up in faith at Lovelace Baptist Church.</p>
   <p>What started as a small Sabbath school at Cave Springs grew into the congregation that took the Lovelace name in 1880. Through seasons of growth and hardship &mdash; including a fire in 1967 &mdash; God has kept this church family together, and in 1977 we dedicated the building where we worship today.</p>
-  <p>Today we&rsquo;re a Southern Baptist church committed to the same things that have always mattered here: the gospel of Jesus Christ, the teaching of God&rsquo;s Word, and loving our neighbors in Fall Branch and beyond. Our motto says it simply: <strong>Sowing God&rsquo;s Love</strong>.</p>
+  <p>Today we&rsquo;re a Baptist church committed to the same things that have always mattered here: the gospel of Jesus Christ, the teaching of God&rsquo;s Word, and loving our neighbors in Fall Branch and beyond. Our motto says it simply: <strong>Sowing God&rsquo;s Love</strong>.</p>
  </div>
  <ol class="timeline reveal d1">
   <li><div class="tl-year">Early days</div><h3>A Sabbath school at Cave Springs</h3><p>Neighbors gather to study the Bible together &mdash; the seed of our church.</p></li>
@@ -316,7 +316,7 @@ about = f'''
 </div></section>
 
 <section class="section bg-cream"><div class="container">
- <div class="section-head center reveal"><span class="eyebrow">What We Believe</span><h2>Historic Baptist convictions</h2><p>As a Southern Baptist church, we hold to the core truths that Baptists have cherished for generations.</p></div>
+ <div class="section-head center reveal"><span class="eyebrow">What We Believe</span><h2>Historic Baptist convictions</h2><p>As a Baptist church, we hold to the core truths that Baptists have cherished for generations.</p></div>
  <div class="beliefs">
   <div class="belief reveal"><h3>The Bible</h3><p>Scripture is God&rsquo;s inspired, trustworthy Word and our authority for faith and life.</p></div>
   <div class="belief reveal d1"><h3>God</h3><p>There is one true and living God, eternally existing as Father, Son, and Holy Spirit.</p></div>
@@ -340,14 +340,14 @@ about = f'''
    <div class="logo-card">
     <img src="images/logo.png" width="900" height="816" alt="Lovelace Baptist Church logo: a red heart with a cross formed by a threaded needle" loading="lazy">
     <p class="logo-card-motto">Sowing God&rsquo;s Love</p>
-    <p class="muted">A Southern Baptist church in Fall Branch, Tennessee</p>
+    <p class="muted">A Baptist church in Fall Branch, Tennessee</p>
    </div>
   </div>
  </div>
 </div></section>
 {cta()}'''
-write("about.html", "About", "The story and beliefs of Lovelace Baptist Church, a Southern Baptist congregation in Fall Branch, Tennessee since 1880.",
-      about, hero=page_hero("Our Story", "A Southern Baptist church family in Fall Branch, Tennessee &mdash; rooted in God&rsquo;s Word since 1880.", "About"))
+write("about.html", "About", "The story and beliefs of Lovelace Baptist Church, a Baptist congregation in Fall Branch, Tennessee since 1880.",
+      about, hero=page_hero("Our Story", "A Baptist church family in Fall Branch, Tennessee &mdash; rooted in God&rsquo;s Word since 1880.", "About"))
 
 # ---------------------------------------------------------------- Visit
 visit = f'''
@@ -408,7 +408,7 @@ ministries = f'''
   <div class="card reveal d2">{ic("coffee")}<h3>Young Adults</h3><p>Fellowship and discipleship for young adults navigating work, family, and faith.</p></div>
   <div class="card reveal">{ic("book")}<h3>Adult Bible Study</h3><p>Sunday School at 10:00 AM and Wednesday Bible study at 6:30 PM &mdash; digging into God&rsquo;s Word together.</p></div>
   <div class="card reveal d1">{ic("music")}<h3>Music &amp; Choir</h3><p>Our choir and congregational singing help lead the church in heartfelt praise every Sunday.</p></div>
-  <div class="card reveal d2">{ic("globe")}<h3>Missions &amp; Outreach</h3><p>Serving our neighbors and supporting the spread of the gospel through Southern Baptist missions.</p></div>
+  <div class="card reveal d2">{ic("globe")}<h3>Missions &amp; Outreach</h3><p>Serving our neighbors and supporting the spread of the gospel through missions near and far.</p></div>
  </div>
 </div></section>
 {cta()}'''
