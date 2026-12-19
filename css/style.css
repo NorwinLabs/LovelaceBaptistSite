@@ -420,3 +420,9 @@ h1,h2,h3,h4,.big-year,.tl-year,.facts b,.ev-date b,.sched-day b,.cal-title,.bran
 .time:last-child .time-value{font-family:var(--serif);font-size:1.35rem;letter-spacing:0}
 .sched-time{font-size:1.3rem}
 .ev-date b{font-family:var(--sans);font-weight:600;font-size:1.35rem}
+
+/* About page logo card */
+.logo-card{background:var(--paper);border:1px solid var(--line);border-radius:26px;padding:48px 40px;text-align:center;box-shadow:var(--shadow)}
+.logo-card img{width:100%;max-width:300px;height:auto;margin:0 auto 22px}
+.logo-card-motto{font-family:var(--serif);font-style:italic;font-size:1.9rem;color:var(--accent);margin:0 0 4px}
+.logo-card .muted{margin:0;font-size:.95rem}

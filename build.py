@@ -218,7 +218,7 @@ home = f'''
   <span class="eyebrow">Welcome</span>
   <h2>There&rsquo;s a place for you at Lovelace</h2>
   <p class="lead">Whether you grew up in church or you&rsquo;re just beginning to ask questions about faith, we&rsquo;d be glad to have you with us.</p>
-  <p>We&rsquo;re a Southern Baptist congregation in Fall Branch, part of the Holston Baptist Association and the Tennessee Baptist Convention. Our Sundays center on Bible teaching, heartfelt worship, and the simple joy of being together as a church family.</p>
+  <p>We&rsquo;re a Southern Baptist congregation in Fall Branch. Our Sundays center on Bible teaching, heartfelt worship, and the simple joy of being together as a church family.</p>
   <p class="signature">&mdash; Pastor Kyle Scott &amp; your Lovelace Baptist family</p>
  </div>
  <div class="panel reveal d1">
@@ -337,10 +337,10 @@ about = f'''
    <div class="btn-row" style="margin-top:28px"><a class="btn btn-primary" href="{TEL}">{I("phone")} {PHONE}</a></div>
   </div>
   <div class="reveal d1">
-   <div class="badges" style="grid-template-columns:1fr">
-    <div class="badge">{ic("home")}<b>Holston Baptist Association</b><span>Local partnership</span></div>
-    <div class="badge">{ic("users")}<b>Tennessee Baptist Convention</b><span>State partnership</span></div>
-    <div class="badge">{ic("globe")}<b>Southern Baptist Convention</b><span>National &amp; global missions</span></div>
+   <div class="logo-card">
+    <img src="images/logo.png" width="900" height="816" alt="Lovelace Baptist Church logo: a red heart with a cross formed by a threaded needle" loading="lazy">
+    <p class="logo-card-motto">Sowing God&rsquo;s Love</p>
+    <p class="muted">A Southern Baptist church in Fall Branch, Tennessee</p>
    </div>
   </div>
  </div>
