@@ -63,4 +63,4 @@ Open http://localhost:8000.
 
 ## Deploying
 Pushing to `main` runs `.github/workflows/pages.yml`, which publishes to
-https://norwinlabs.github.io/LovelaceBaptistSite/ (requires **Settings → Pages → Source: GitHub Actions**).
+https://lovelacebaptist.com/ (requires **Settings → Pages → Source: GitHub Actions**).

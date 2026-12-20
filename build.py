@@ -118,7 +118,7 @@ def head(title, desc):
 <meta property="og:title" content="{full}">
 <meta property="og:description" content="{desc}">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://norwinlabs.github.io/LovelaceBaptistSite/images/og-image.jpg">
+<meta property="og:image" content="https://lovelacebaptist.com/images/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
@@ -196,7 +196,33 @@ def write(fn, title, desc, body, current=None, hero=None):
 
 
 # ---------------------------------------------------------------- Home
-home_hero = f'''<section class="hero">{LANDSCAPE}
+PHOTOS = {  # name: (alt text, height at 2400w)
+    "steeple-mountain": "Lovelace Baptist Church&rsquo;s white steeple against the mountains and a blue sky",
+    "church-front": "Aerial view of the front of Lovelace Baptist Church and its parking lot",
+    "valley-view": "The church nestled in the valley below the mountain, with the cemetery nearby",
+    "grounds-gazebo": "The church grounds, cemetery, and gazebo with the mountain behind",
+    "lane-aerial": "Looking down the lane toward the church and cemetery from above",
+    "cemetery-woods": "The church cemetery at the edge of the woods",
+    "cemetery-edge": "Headstones along the edge of the cemetery and the winter woods",
+    "winter-woods": "Bare winter woods on the church property",
+    "evergreens": "Evergreens and open field near the church",
+}
+HERO_PHOTOS = ["steeple-mountain", "church-front", "valley-view", "grounds-gazebo"]
+
+def srcset(name):
+    return ", ".join(f"images/photos/{name}-{w}.webp {w}w" for w in (640, 1280, 2400))
+
+def hero_slides():
+    out = []
+    for i, n in enumerate(HERO_PHOTOS):
+        if i == 0:
+            attrs = f'srcset="{srcset(n)}" src="images/photos/{n}-1280.jpg" fetchpriority="high" alt=""'
+        else:
+            attrs = f'data-srcset="{srcset(n)}" alt=""'
+        out.append(f'<img class="hero-slide{" is-active" if i == 0 else ""}" sizes="100vw" {attrs}>')
+    return '<div class="hero-slides" aria-hidden="true">' + "".join(out) + "</div>"
+
+home_hero = f'''<section class="hero hero-photo">{hero_slides()}
  <div class="container"><div class="hero-content">
   <span class="eyebrow">Fall Branch, Tennessee</span>
   <h1>Sowing<br><em class="accent">God&rsquo;s Love</em></h1>
@@ -326,6 +352,22 @@ about = f'''
   <div class="belief reveal d1"><h3>The Church</h3><p>The local church is a family of baptized believers, gathered to worship, grow, and share the gospel.</p></div>
  </div>
 </div></section>
+
+<section class="section bg-cream"><div class="container">
+ <div class="section-head center reveal"><span class="eyebrow">Our Home</span><h2>Around the church</h2><p>Our building, grounds, and cemetery on Ryan Road, tucked into the hills of Fall Branch.</p></div>
+ <div class="gallery reveal">
+  <a class="gallery-item" href="images/photos/steeple-mountain-2400.webp" data-alt="{PHOTOS["steeple-mountain"]}"><img src="images/photos/steeple-mountain-640.webp" srcset="images/photos/steeple-mountain-640.webp 640w, images/photos/steeple-mountain-1280.webp 1280w" sizes="(max-width:700px) 50vw, 33vw" width="640" height="360" alt="{PHOTOS["steeple-mountain"]}" loading="lazy"></a>
+  <a class="gallery-item" href="images/photos/church-front-2400.webp" data-alt="{PHOTOS["church-front"]}"><img src="images/photos/church-front-640.webp" srcset="images/photos/church-front-640.webp 640w, images/photos/church-front-1280.webp 1280w" sizes="(max-width:700px) 50vw, 33vw" width="640" height="360" alt="{PHOTOS["church-front"]}" loading="lazy"></a>
+  <a class="gallery-item" href="images/photos/valley-view-2400.webp" data-alt="{PHOTOS["valley-view"]}"><img src="images/photos/valley-view-640.webp" srcset="images/photos/valley-view-640.webp 640w, images/photos/valley-view-1280.webp 1280w" sizes="(max-width:700px) 50vw, 33vw" width="640" height="360" alt="{PHOTOS["valley-view"]}" loading="lazy"></a>
+  <a class="gallery-item" href="images/photos/grounds-gazebo-2400.webp" data-alt="{PHOTOS["grounds-gazebo"]}"><img src="images/photos/grounds-gazebo-640.webp" srcset="images/photos/grounds-gazebo-640.webp 640w, images/photos/grounds-gazebo-1280.webp 1280w" sizes="(max-width:700px) 50vw, 33vw" width="640" height="360" alt="{PHOTOS["grounds-gazebo"]}" loading="lazy"></a>
+  <a class="gallery-item" href="images/photos/lane-aerial-2400.webp" data-alt="{PHOTOS["lane-aerial"]}"><img src="images/photos/lane-aerial-640.webp" srcset="images/photos/lane-aerial-640.webp 640w, images/photos/lane-aerial-1280.webp 1280w" sizes="(max-width:700px) 50vw, 33vw" width="640" height="360" alt="{PHOTOS["lane-aerial"]}" loading="lazy"></a>
+  <a class="gallery-item" href="images/photos/cemetery-woods-2400.webp" data-alt="{PHOTOS["cemetery-woods"]}"><img src="images/photos/cemetery-woods-640.webp" srcset="images/photos/cemetery-woods-640.webp 640w, images/photos/cemetery-woods-1280.webp 1280w" sizes="(max-width:700px) 50vw, 33vw" width="640" height="360" alt="{PHOTOS["cemetery-woods"]}" loading="lazy"></a>
+  <a class="gallery-item" href="images/photos/cemetery-edge-2400.webp" data-alt="{PHOTOS["cemetery-edge"]}"><img src="images/photos/cemetery-edge-640.webp" srcset="images/photos/cemetery-edge-640.webp 640w, images/photos/cemetery-edge-1280.webp 1280w" sizes="(max-width:700px) 50vw, 33vw" width="640" height="360" alt="{PHOTOS["cemetery-edge"]}" loading="lazy"></a>
+  <a class="gallery-item" href="images/photos/winter-woods-2400.webp" data-alt="{PHOTOS["winter-woods"]}"><img src="images/photos/winter-woods-640.webp" srcset="images/photos/winter-woods-640.webp 640w, images/photos/winter-woods-1280.webp 1280w" sizes="(max-width:700px) 50vw, 33vw" width="640" height="360" alt="{PHOTOS["winter-woods"]}" loading="lazy"></a>
+  <a class="gallery-item" href="images/photos/evergreens-2400.webp" data-alt="{PHOTOS["evergreens"]}"><img src="images/photos/evergreens-640.webp" srcset="images/photos/evergreens-640.webp 640w, images/photos/evergreens-1280.webp 1280w" sizes="(max-width:700px) 50vw, 33vw" width="640" height="360" alt="{PHOTOS["evergreens"]}" loading="lazy"></a>
+ </div>
+</div></section>
+<dialog class="lightbox" aria-label="Photo viewer"><button class="lb-close" aria-label="Close">&times;</button><button class="lb-prev" aria-label="Previous photo">&#8249;</button><img alt=""><button class="lb-next" aria-label="Next photo">&#8250;</button></dialog>
 
 <section class="section"><div class="container">
  <div class="split">
