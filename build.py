@@ -253,7 +253,7 @@ home = f'''
   <p style="color:rgba(255,255,255,.8);margin-top:10px">The year our congregation took the Lovelace name &mdash; and we&rsquo;ve been serving this community ever since.</p>
   <ul class="facts">
    <li><b>Roots</b><span>Began as a Sabbath school at Cave Springs</span></li>
-   <li><b>1967</b><span>Rebuilt with faith after a fire</span></li>
+   <li><b>1976</b><span>Rebuilt with faith after a fire</span></li>
    <li><b>1977</b><span>Our current sanctuary dedicated</span></li>
   </ul>
  </div>
@@ -329,13 +329,13 @@ about = f'''
   <span class="eyebrow">Our Story</span>
   <h2>More than a century on Ryan Road</h2>
   <p class="lead">Generations of families have worshiped, prayed, married, and grown up in faith at Lovelace Baptist Church.</p>
-  <p>What started as a small Sabbath school at Cave Springs grew into the congregation that took the Lovelace name in 1880. Through seasons of growth and hardship &mdash; including a fire in 1967 &mdash; God has kept this church family together, and in 1977 we dedicated the building where we worship today.</p>
+  <p>What started as a small Sabbath school at Cave Springs grew into the congregation that took the Lovelace name in 1880. Through seasons of growth and hardship &mdash; including a fire in 1976 &mdash; God has kept this church family together, and in 1977 we dedicated the building where we worship today.</p>
   <p>Today we&rsquo;re a Baptist church committed to the same things that have always mattered here: the gospel of Jesus Christ, the teaching of God&rsquo;s Word, and loving our neighbors in Fall Branch and beyond. Our motto says it simply: <strong>Sowing God&rsquo;s Love</strong>.</p>
  </div>
  <ol class="timeline reveal d1">
   <li><div class="tl-year">Early days</div><h3>A Sabbath school at Cave Springs</h3><p>Neighbors gather to study the Bible together &mdash; the seed of our church.</p></li>
   <li><div class="tl-year">1880</div><h3>Lovelace Baptist Church</h3><p>The congregation takes the Lovelace name.</p></li>
-  <li><div class="tl-year">1967</div><h3>Rising from the ashes</h3><p>After a fire, the church family rebuilds together.</p></li>
+  <li><div class="tl-year">1976</div><h3>Rising from the ashes</h3><p>After a fire, the church family rebuilds together.</p></li>
   <li><div class="tl-year">1977</div><h3>A new home</h3><p>Our current building is dedicated to the glory of God.</p></li>
   <li><div class="tl-year">Today</div><h3>Still gathering, still growing</h3><p>Worshiping every Sunday and Wednesday on Ryan Road.</p></li>
  </ol>
